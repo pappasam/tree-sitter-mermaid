@@ -1,0 +1,759 @@
+==================
+new experimental diagram headers
+==================
+
+C4Dynamic
+Rel(customer, shop, "Orders")
+agentflow-beta TB
+flow reviewer[Review Agent]
+end
+swimlane-beta LR
+subgraph Customer
+end
+usecase-beta
+actor customer
+venn-beta
+set A[Readers]
+railroad-beta
+diagram Main = Terminal("hello")
+railroad-abnf-beta
+word = 1*ALPHA
+railroad-ebnf-beta
+word = "hello" ;
+railroad-peg-beta
+word <- 'hello'
+flowchart LR
+A --> B
+
+---
+
+(source_file
+  (diagram
+    (baseline_diagram
+      (baseline_diagram_header
+        (diagram_type))))
+  (flow_statement
+    (flow_node_statement
+      (standalone_flow_node
+        (identifier)
+        (flow_shape
+          (round_label
+            (label_text
+              (label_text_fragment)))))))
+  (diagram
+    (baseline_diagram
+      (baseline_diagram_header
+        (diagram_type)
+        (direction))))
+  (unknown_statement
+    (identifier)
+    (identifier)
+    (unknown_token)
+    (identifier)
+    (unknown_token))
+  (flow_statement
+    (end_statement))
+  (diagram
+    (baseline_diagram
+      (baseline_diagram_header
+        (diagram_type)
+        (direction))))
+  (flow_statement
+    (subgraph_statement
+      (identifier)))
+  (flow_statement
+    (end_statement))
+  (diagram
+    (baseline_diagram
+      (baseline_diagram_header
+        (diagram_type))))
+  (unknown_statement
+    (identifier)
+    (identifier))
+  (diagram
+    (baseline_diagram
+      (baseline_diagram_header
+        (diagram_type))))
+  (unknown_statement
+    (identifier)
+    (identifier)
+    (unknown_token))
+  (diagram
+    (baseline_diagram
+      (baseline_diagram_header
+        (diagram_type))))
+  (unknown_statement
+    (identifier)
+    (identifier)
+    (unknown_token)
+    (identifier)
+    (unknown_token))
+  (diagram
+    (baseline_diagram
+      (baseline_diagram_header
+        (diagram_type))))
+  (unknown_statement
+    (identifier)
+    (unknown_token)
+    (number)
+    (unknown_token))
+  (diagram
+    (baseline_diagram
+      (baseline_diagram_header
+        (diagram_type))))
+  (unknown_statement
+    (identifier)
+    (unknown_token)
+    (quoted_string))
+  (diagram
+    (baseline_diagram
+      (baseline_diagram_header
+        (diagram_type))))
+  (unknown_statement
+    (identifier)
+    (unknown_token)
+    (quoted_string))
+  (diagram
+    (flow_diagram
+      (flow_diagram_header
+        (diagram_type)
+        (direction))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier)))))))
+
+==================
+sankey CSV fields and numeric weights
+==================
+
+sankey
+Electricity grid,Heating,12.5
+"Solar, wind","Building ""A""",+2.5e1
+"Multi
+line",Demand,"3.5"
+
+sankey-beta
+Gas,Heat,10
+flowchart LR
+A --> B
+
+---
+
+(source_file
+  (diagram
+    (sankey_diagram
+      (sankey_diagram_header
+        (diagram_type))
+      (sankey_link_statement
+        (sankey_field
+          (sankey_unquoted_field))
+        (sankey_field
+          (sankey_unquoted_field))
+        (sankey_number))
+      (sankey_link_statement
+        (sankey_field
+          (sankey_quoted_field))
+        (sankey_field
+          (sankey_quoted_field))
+        (sankey_number))
+      (sankey_link_statement
+        (sankey_field
+          (sankey_quoted_field))
+        (sankey_field
+          (sankey_unquoted_field))
+        (sankey_quoted_field))))
+  (diagram
+    (sankey_diagram
+      (sankey_diagram_header
+        (diagram_type))
+      (sankey_link_statement
+        (sankey_field
+          (sankey_unquoted_field))
+        (sankey_field
+          (sankey_unquoted_field))
+        (sankey_number))))
+  (diagram
+    (flow_diagram
+      (flow_diagram_header
+        (diagram_type)
+        (direction))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier)))))))
+
+==================
+XY chart orientation axes legends and point labels
+==================
+
+xychart horizontal
+title "Revenue"
+x-axis "Month" [jan, "Feb 2026", mar]
+y-axis "USD" -3.5 --> +10
+bar "Actual" [2.3, .98, -3.4]
+line "Forecast" [+1.3 "start", -.34, 2.4 "finish"]
+
+xychart-beta vertical
+x-axis 0 --> 100
+y-axis "Count"
+line [1, 2, 3]
+flowchart LR
+A --> B
+
+---
+
+(source_file
+  (diagram
+    (xychart_diagram
+      (xychart_diagram_header
+        (diagram_type)
+        (xychart_orientation))
+      (common_statement
+        (title_statement
+          (line_text)))
+      (xychart_axis_statement
+        (xychart_axis_name)
+        (xychart_text
+          (quoted_string))
+        (xychart_categories
+          (xychart_text
+            (xychart_label))
+          (xychart_text
+            (quoted_string))
+          (xychart_text
+            (xychart_label))))
+      (xychart_axis_statement
+        (xychart_axis_name)
+        (xychart_text
+          (quoted_string))
+        (xychart_range
+          (xychart_number)
+          (xychart_number)))
+      (xychart_plot_statement
+        (xychart_plot_kind)
+        (xychart_text
+          (quoted_string))
+        (xychart_point
+          (xychart_number))
+        (xychart_point
+          (xychart_number))
+        (xychart_point
+          (xychart_number)))
+      (xychart_plot_statement
+        (xychart_plot_kind)
+        (xychart_text
+          (quoted_string))
+        (xychart_point
+          (xychart_number)
+          (quoted_string))
+        (xychart_point
+          (xychart_number))
+        (xychart_point
+          (xychart_number)
+          (quoted_string)))))
+  (diagram
+    (xychart_diagram
+      (xychart_diagram_header
+        (diagram_type)
+        (xychart_orientation))
+      (xychart_axis_statement
+        (xychart_axis_name)
+        (xychart_range
+          (xychart_number)
+          (xychart_number)))
+      (xychart_axis_statement
+        (xychart_axis_name)
+        (xychart_text
+          (quoted_string)))
+      (xychart_plot_statement
+        (xychart_plot_kind)
+        (xychart_point
+          (xychart_number))
+        (xychart_point
+          (xychart_number))
+        (xychart_point
+          (xychart_number)))))
+  (diagram
+    (flow_diagram
+      (flow_diagram_header
+        (diagram_type)
+        (direction))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier)))))))
+
+==================
+ishikawa indentation and punctuation
+==================
+
+ishikawa
+  Blurry Photo
+    Equipment
+      Dirty lens (front)
+      Sensor: dust
+    Environment
+      Too dark!
+ishikawa-beta
+  Slow builds
+    Dependencies
+      Too many packages
+flowchart LR
+A --> B
+
+---
+
+(source_file
+  (diagram
+    (ishikawa_diagram
+      (ishikawa_diagram_header
+        (diagram_type))
+      (indentation)
+      (ishikawa_statement
+        (ishikawa_label))
+      (indentation)
+      (ishikawa_statement
+        (ishikawa_label))
+      (indentation)
+      (ishikawa_statement
+        (ishikawa_label))
+      (indentation)
+      (ishikawa_statement
+        (ishikawa_label))
+      (indentation)
+      (ishikawa_statement
+        (ishikawa_label))
+      (indentation)
+      (ishikawa_statement
+        (ishikawa_label))))
+  (diagram
+    (ishikawa_diagram
+      (ishikawa_diagram_header
+        (diagram_type))
+      (indentation)
+      (ishikawa_statement
+        (ishikawa_label))
+      (indentation)
+      (ishikawa_statement
+        (ishikawa_label))
+      (indentation)
+      (ishikawa_statement
+        (ishikawa_label))))
+  (diagram
+    (flow_diagram
+      (flow_diagram_header
+        (diagram_type)
+        (direction))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier)))))))
+
+==================
+architecture alignment and international labels
+==================
+
+architecture-beta
+service web(server)[Web<br>API (primary) | public]
+service db(database)[数据库: 注文]
+service cache[User's cache]
+align row web db cache
+align column web cache
+web:R -[SQL queries]-> L:db
+db:T <-["response"]- B:web
+web:R--L:cache
+
+---
+
+(source_file
+  (diagram
+    (architecture_diagram
+      (architecture_diagram_header
+        (diagram_type))
+      (architecture_statement
+        (architecture_service_statement
+          (identifier)
+          (architecture_icon)
+          (architecture_title
+            (label_text
+              (label_text_fragment)
+              (html_tag)
+              (label_text_fragment)))))
+      (architecture_statement
+        (architecture_service_statement
+          (identifier)
+          (architecture_icon)
+          (architecture_title
+            (label_text
+              (label_text_fragment)))))
+      (architecture_statement
+        (architecture_service_statement
+          (identifier)
+          (architecture_title
+            (label_text
+              (label_text_fragment)))))
+      (architecture_statement
+        (architecture_alignment_statement
+          (architecture_alignment_direction)
+          (identifier)
+          (identifier)
+          (identifier)))
+      (architecture_statement
+        (architecture_alignment_statement
+          (architecture_alignment_direction)
+          (identifier)
+          (identifier)))
+      (architecture_statement
+        (architecture_edge_statement
+          (identifier)
+          (architecture_arrow
+            (architecture_port)
+            (architecture_title
+              (label_text
+                (label_text_fragment)))
+            (architecture_port))
+          (identifier)))
+      (architecture_statement
+        (architecture_edge_statement
+          (identifier)
+          (architecture_arrow
+            (architecture_port)
+            (architecture_title
+              (quoted_string))
+            (architecture_port))
+          (identifier)))
+      (architecture_statement
+        (architecture_edge_statement
+          (identifier)
+          (architecture_arrow)
+          (identifier))))))
+
+==================
+flowchart current shapes and edge metadata
+==================
+
+flowchart LR
+A@{
+  shape: rect,
+  label: "A } quoted { label"
+} e1@--> B@{ shape: circle }
+e1@{ step: 1, animate: true }
+Label@{ label: Bob's service }
+Single@{ label: 'A } single-quoted { label' }
+B[Done]e2@--> C[Next]
+C --> D
+
+---
+
+(source_file
+  (diagram
+    (flow_diagram
+      (flow_diagram_header
+        (diagram_type)
+        (direction))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier)
+            (shape_data
+              (brace_text
+                (quoted_string))))
+          (flow_edge
+            (edge_id
+              (identifier))
+            (arrow))
+          (flow_node
+            (identifier)
+            (shape_data
+              (brace_text)))))
+      (flow_statement
+        (flow_node_statement
+          (standalone_flow_node
+            (identifier)
+            (shape_data
+              (brace_text)))))
+      (flow_statement
+        (flow_node_statement
+          (standalone_flow_node
+            (identifier)
+            (shape_data
+              (brace_text)))))
+      (flow_statement
+        (flow_node_statement
+          (standalone_flow_node
+            (identifier)
+            (shape_data
+              (brace_text
+                (quoted_string))))))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier)
+            (flow_shape
+              (square_label
+                (label_text
+                  (label_text_fragment)))))
+          (flow_edge
+            (edge_id
+              (identifier))
+            (arrow))
+          (flow_node
+            (identifier)
+            (flow_shape
+              (square_label
+                (label_text
+                  (label_text_fragment)))))))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier)))))))
+
+==================
+sequence metadata autonumber activation and half arrows
+==================
+
+sequenceDiagram
+participant API@{ "type": "boundary" } as Public API
+actor User
+autonumber 10 5
+User->>+API: Request
+API-->>-User: Response
+autonumber off
+User->API: Open
+API-->User: Reply
+User-|\API: Top
+API--|/User: Bottom
+User-\\API: Stick top
+API--//User: Stick bottom
+User/|-API: Reverse top
+API\|--User: Reverse bottom
+User//-API: Reverse stick
+API\\--User: Reverse dotted stick
+User()->>API: Source connection
+API-->>()User: Target connection
+User()<<->>()API: Both connections
+
+---
+
+(source_file
+  (diagram
+    (sequence_diagram
+      (sequence_diagram_header
+        (diagram_type))
+      (sequence_participant_statement
+        (sequence_participant_keyword)
+        (sequence_actor
+          (identifier))
+        (shape_data
+          (brace_text
+            (quoted_string)
+            (quoted_string)))
+        (sequence_as_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_participant_statement
+        (sequence_participant_keyword)
+        (sequence_actor
+          (identifier)))
+      (sequence_autonumber_statement
+        (sequence_autonumber_keyword)
+        (number)
+        (number))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_activation)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_activation)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_autonumber_statement
+        (sequence_autonumber_keyword)
+        (sequence_autonumber_off))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_connection)
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_connection)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_connection)
+        (sequence_arrow)
+        (sequence_connection)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment))))))
+
+==================
+unknown syntax recovers after current diagrams
+==================
+
+xychart
+future-option something
+flowchart LR
+A --> B
+sankey
+invalid record
+sequenceDiagram
+Alice->>Bob: Still parsed
+
+---
+
+(source_file
+  (diagram
+    (xychart_diagram
+      (xychart_diagram_header
+        (diagram_type))))
+  (unknown_statement
+    (identifier)
+    (unknown_token)
+    (identifier))
+  (diagram
+    (flow_diagram
+      (flow_diagram_header
+        (diagram_type)
+        (direction))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier))))))
+  (diagram
+    (sankey_diagram
+      (sankey_diagram_header
+        (diagram_type))
+      (unknown_statement
+        (unknown_token))
+      (unknown_statement
+        (unknown_token))
+      (unknown_statement
+        (unknown_token)))))

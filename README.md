@@ -10,15 +10,27 @@ Project scope: this grammar aims to provide structured support for Mermaid diagr
 
 - Common Mermaid frontmatter, directives, comments, titles, and accessibility statements are shared across diagram types.
 - Flowchart statements have explicit structure for headers, directions, subgraphs, node/edge chains, `classDef`, `class`, `style`, `linkStyle`, and `click`.
+- Flowchart shape and edge metadata accepts multiline values and quoted braces, including current shape names and edge animation options such as `step`.
 - Mermaid's current Langium-backed parser package is represented for `info`, `packet`, `pie`, `architecture-beta`, `gitGraph`, `eventmodeling`, `radar-beta`, `treemap`, `treeView-beta`, `wardley-beta`, and `cynefin-beta`.
-- Older broad Jison dialects such as sequence, class, state, ER, Gantt, journey, C4, mindmap, kanban, block, timeline, quadrant, and requirement diagrams are recognized and kept recoverable even where their internal syntax is still line-oriented.
+- Sankey CSV links, XY chart axes and series, and Ishikawa labels have diagram-scoped semantic nodes. XY charts support orientation, series names, and per-point labels.
+- Architecture supports alignment statements and labeled edges. Sequence diagrams support participant metadata, numbered sequences, activation markers, half-arrows, and central connections.
+- Other Jison dialects such as class, state, ER, Gantt, journey, C4 (including `C4Dynamic`), mindmap, kanban, block, timeline, quadrant, and requirement diagrams are recognized and kept recoverable even where their internal syntax is still line-oriented.
+
+## Upstream compatibility
+
+Syntax was reviewed against Mermaid **12.3.0** and the local upstream checkout at [`e5fdf81d2`](https://github.com/mermaid-js/mermaid/commit/e5fdf81d222d9e011ca75d9e4363f3bd7bf99616) (2026-11-16). This is editor-oriented coverage, not a claim of full Mermaid validation or rendering compatibility.
+
+Stable `sankey`, `xychart`, and `ishikawa` headers and their `-beta` aliases are recognized. New experimental families have baseline recognition: `agentflow-beta`, `swimlane-beta`, `usecase-beta`, `venn-beta`, and the four railroad dialects (`railroad-beta`, `railroad-abnf-beta`, `railroad-ebnf-beta`, `railroad-peg-beta`). Their bodies use the existing recoverable statement rules until structured support is added.
+
+Focused compatibility examples live in `test/corpus/current.txt`; `examples/all-diagram-types.mmd` exercises every recognized header and the highlight queries together.
 
 ## Development
 
 ```sh
-npm run generate
-npm test
+make tests
 ```
+
+This regenerates the checked-in parser, runs the corpus tests, and checks parsing and all queries against the example suite.
 
 Neovim can consume the generated `src/parser.c` and the `queries/` directory.
 

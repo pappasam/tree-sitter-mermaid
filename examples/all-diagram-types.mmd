@@ -15,6 +15,8 @@ architecture-beta
   junction edge in api
   web:R--L:edge
   edge:R--L:db
+  align row web db
+  web:R -[SQL queries]-> L:db
 
 block
   title Block Diagram
@@ -127,6 +129,12 @@ flowchart TD
   WAF -->|no| Reject((Rejected))
   classDef hot fill:#ffe0b2,stroke:#ef6c00,color:#111
   class Proxy,App hot
+  App e1@--> Event@{ shape: bpmn-start }
+  e1@{ step: 1 }
+  Payload@{
+    shape: rect,
+    label: "JSON { payload }"
+  }
 
 flowchart-elk LR
   A[Client] --> B{Route}
@@ -331,7 +339,8 @@ requirementDiagram
   test_req <- copies - test_entity2
 
 sequenceDiagram
-  autonumber
+  participant Alice@{ "type": "boundary" }
+  autonumber 10 5
   Alice->>John: Hello John, how are you?
   loop HealthCheck
     John->>John: Fight against hypochondria
@@ -340,6 +349,12 @@ sequenceDiagram
   John-->>Alice: Great!
   John->>Bob: How about you?
   Bob-->>John: Jolly good!
+  Alice->>+John: Start work
+  John-->>-Alice: Finished
+  Alice-|\John: Top half arrow
+  John--|/Alice: Bottom half arrow
+  Alice()->>John: Connection
+  autonumber off
 
 stateDiagram
   direction TB
@@ -417,10 +432,15 @@ wardley-beta
 
 xychart-beta
   title Parse Speed
-  x-axis small medium large
-  y-axis bytesms 0 10000
-  bar 7200 5600 4100
-  line 7000 6100 5000
+  x-axis [small, medium, large]
+  y-axis bytesms 0 --> 10000
+  bar "Current" [7200, 5600, 4100]
+  line "Target" [7000 "small", 6100, 5000 "large"]
+
+xychart horizontal
+  x-axis [Jan, Feb, Mar]
+  y-axis "Revenue" 0 --> 100
+  bar [25, 50, 75]
 
 zenuml
   title Login
@@ -428,3 +448,62 @@ zenuml
   API Auth validate credentials
   Auth API token
   API Browser OK
+
+agentflow-beta TB
+  flow reviewer[Review Agent]
+    changes[Gather changes]@{ shape: input }
+    analyse[Analyse diff]@{ shape: task }
+    changes --> analyse
+  end
+
+C4Dynamic
+  Person(customer, "Customer")
+  System(shop, "Shop")
+  Rel(customer, shop, "Orders")
+
+ishikawa
+  Blurry Photo
+    Equipment
+      Dirty lens
+    Environment
+      Too dark
+
+ishikawa-beta
+  Slow builds
+    Dependencies
+      Too many packages
+
+railroad-beta
+  diagram Main = Terminal("hello")
+
+railroad-abnf-beta
+  word = 1*ALPHA
+
+railroad-ebnf-beta
+  word = "hello" ;
+
+railroad-peg-beta
+  word <- 'hello'
+
+sankey
+  Electricity grid,Heating,12.5
+  "Solar, wind","Building ""A""",25
+
+sankey-beta
+  Gas,Heat,10
+
+swimlane-beta LR
+  subgraph Customer
+    Browse[Browse catalogue]
+    Pay[Pay]
+  end
+  Browse --> Pay
+
+usecase-beta
+  actor customer
+  usecase order[Place order]
+  customer --> order
+
+venn-beta
+  set A[Readers]
+  set B[Writers]

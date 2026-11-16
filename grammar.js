@@ -23,6 +23,7 @@ const SUPPORT = {
 // - structured diagrams have diagram-scoped body rules;
 // - baseline diagrams recognize the header and recover body lines through unknown_statement.
 const diagramDefinitions = [
+  {name: 'agentflow', types: ['agentflow-beta'], support: SUPPORT.baseline},
   {
     name: 'architecture',
     types: ['architecture-beta'],
@@ -30,7 +31,7 @@ const diagramDefinitions = [
     topLevelStatements: ($) => [$.architecture_statement],
   },
   {name: 'block', types: ['block', 'block-beta'], support: SUPPORT.baseline},
-  {name: 'c4', types: ['c4', 'C4Component', 'C4Container', 'C4Context', 'C4Deployment'], support: SUPPORT.baseline},
+  {name: 'c4', types: ['c4', 'C4Component', 'C4Container', 'C4Context', 'C4Deployment', 'C4Dynamic'], support: SUPPORT.baseline},
   {
     name: 'class',
     types: ['classDiagram', 'classDiagram-v2'],
@@ -97,6 +98,11 @@ const diagramDefinitions = [
     types: ['journey'],
     statements: ($) => [choice($.journey_section_statement, $.journey_task_statement)],
   },
+  {
+    name: 'ishikawa',
+    types: ['ishikawa', 'ishikawa-beta'],
+    statements: ($) => [$.ishikawa_statement],
+  },
   {name: 'kanban', types: ['kanban', 'kanban-beta'], support: SUPPORT.baseline},
   {
     name: 'mindmap',
@@ -133,6 +139,16 @@ const diagramDefinitions = [
     statements: ($) => [$.requirement_statement],
   },
   {
+    name: 'railroad',
+    types: ['railroad-beta', 'railroad-abnf-beta', 'railroad-ebnf-beta', 'railroad-peg-beta'],
+    support: SUPPORT.baseline,
+  },
+  {
+    name: 'sankey',
+    types: ['sankey', 'sankey-beta'],
+    statements: ($) => [$.sankey_link_statement, alias($._sankey_unknown_statement, $.unknown_statement)],
+  },
+  {
     name: 'sequence',
     types: ['sequenceDiagram'],
     statements: ($) => [
@@ -164,6 +180,7 @@ const diagramDefinitions = [
     types: ['timeline'],
     statements: ($) => [$.timeline_statement],
   },
+  {name: 'swimlane', types: ['swimlane-beta'], support: SUPPORT.baseline},
   {
     name: 'tree',
     types: ['treeView-beta'],
@@ -172,13 +189,20 @@ const diagramDefinitions = [
     topLevelStatements: ($) => [$.tree_statement],
   },
   {name: 'treemap', types: ['treemap', 'treemap-beta'], support: SUPPORT.baseline},
+  {name: 'usecase', types: ['usecase-beta'], support: SUPPORT.baseline},
+  {name: 'venn', types: ['venn-beta'], support: SUPPORT.baseline},
   {
     name: 'wardley',
     types: ['wardley-beta'],
     statements: ($) => [$.wardley_statement],
     topLevelStatements: ($) => [$.wardley_statement],
   },
-  {name: 'xychart', types: ['xychart-beta'], support: SUPPORT.baseline},
+  {
+    name: 'xychart',
+    types: ['xychart', 'xychart-beta'],
+    header: {orientation: true},
+    statements: ($) => [$.xychart_axis_statement, $.xychart_plot_statement],
+  },
   {name: 'zenuml', types: ['zenuml'], support: SUPPORT.baseline},
 ];
 
@@ -193,17 +217,20 @@ const diagramParseOrder = [
   'git_graph',
   'info',
   'journey',
+  'ishikawa',
   'mindmap',
   'packet',
   'pie',
   'quadrant',
   'radar',
   'requirement',
+  'sankey',
   'sequence',
   'state',
   'timeline',
   'tree',
   'wardley',
+  'xychart',
 ];
 
 const diagramSupport = (definition) => definition.support ?? SUPPORT.structured;
@@ -224,6 +251,7 @@ const diagramHeader = ($, typeRule, options = {}) =>
     field('type', alias(typeRule, $.diagram_type)),
     ...(options.direction ? [optional(field('direction', $.direction))] : []),
     ...(options.showData ? [optional('showData')] : []),
+    ...(options.orientation ? [optional(field('orientation', $.xychart_orientation))] : []),
     optional(':'),
     $._terminator,
   );
@@ -383,7 +411,10 @@ module.exports = grammar({
     sequence_message_statement: ($) =>
       prec(5, seq(
         field('source', $.sequence_actor),
+        optional($.sequence_connection),
         field('arrow', $.sequence_arrow),
+        optional(field('activation', $.sequence_activation)),
+        optional($.sequence_connection),
         field('target', $.sequence_actor),
         optional(seq(':', field('message', optional($.sequence_message_text)))),
         $._terminator,
@@ -393,11 +424,15 @@ module.exports = grammar({
       seq(
         $.sequence_participant_keyword,
         field('name', $.sequence_actor),
+        optional($.shape_data),
         optional(seq($.sequence_as_keyword, field('alias', $.sequence_message_text))),
         $._terminator,
       ),
 
-    sequence_autonumber_statement: ($) => terminated($, $.sequence_autonumber_keyword),
+    sequence_autonumber_statement: ($) => terminated($, $.sequence_autonumber_keyword,
+      optional(choice($.sequence_autonumber_off, seq(field('start', $.number), optional(field('step', $.number)))))),
+
+    sequence_autonumber_off: (_) => token(prec(5, 'off')),
 
     sequence_loop_statement: ($) =>
       terminated($, $.sequence_loop_keyword, field('label', optional($.sequence_message_text))),
@@ -445,7 +480,29 @@ module.exports = grammar({
         '--x',
         '-)',
         '--)',
+        '->',
+        '-->',
+        '-|\\',
+        '-|/',
+        '-\\\\',
+        '-//',
+        '--|\\',
+        '--|/',
+        '--\\\\',
+        '--//',
+        '/|-',
+        '\\|-',
+        '//-',
+        '\\\\-',
+        '/|--',
+        '\\|--',
+        '//--',
+        '\\\\--',
       ),
+
+    sequence_activation: (_) => choice('+', '-'),
+
+    sequence_connection: (_) => '()',
 
     sequence_message_text: ($) => repeat1(choice($.html_tag, $.sequence_message_text_fragment)),
 
@@ -606,7 +663,13 @@ module.exports = grammar({
 
     class_annotation: ($) => seq(':::', field('name', $.identifier)),
 
-    shape_data: ($) => seq('@', $.brace_text),
+    shape_data: ($) => seq('@', alias($._shape_data_body, $.brace_text)),
+
+    // Metadata is YAML-like and may span lines or contain braces in strings.
+    // Keep it opaque so new shape/edge options do not require grammar changes.
+    _shape_data_body: ($) => seq('{', repeat(choice($.quoted_string, $._shape_data_text, "'")), '}'),
+
+    _shape_data_text: (_) => token(choice(/\s+/, /[^}"'\s]+(?:'[^}"'\s]+)*/)),
 
     style_list: ($) => repeat1(seq($.style_property, optional(','))),
 
@@ -627,6 +690,7 @@ module.exports = grammar({
         $.architecture_service_statement,
         $.architecture_junction_statement,
         $.architecture_edge_statement,
+        $.architecture_alignment_statement,
       ),
 
     architecture_group_statement: ($) =>
@@ -652,6 +716,12 @@ module.exports = grammar({
     architecture_junction_statement: ($) =>
       seq('junction', field('id', $.identifier), optional(seq('in', field('parent', $.identifier))), $._terminator),
 
+    architecture_alignment_statement: ($) =>
+      keywordStatement($, 'align', field('direction', $.architecture_alignment_direction),
+        field('member', $.identifier), repeat1(field('member', $.identifier))),
+
+    architecture_alignment_direction: (_) => choice('row', 'column'),
+
     architecture_edge_statement: ($) =>
       seq(
         field('source', $.identifier),
@@ -662,10 +732,17 @@ module.exports = grammar({
         $._terminator,
       ),
 
-    architecture_arrow: (_) => token(/:?[LRTB]?[<>]?--(?:[^-\n\r;]+-)?[<>]?[LRTB]?:?/),
+    architecture_arrow: ($) => choice(
+      token(/:?[LRTB]?[<>]?--(?:[^-\n\r;]+-)?[<>]?[LRTB]?:?/),
+      seq(':', $.architecture_port, optional('<'), '-', $.architecture_title, '-', optional('>'), $.architecture_port, ':'),
+    ),
+    architecture_port: (_) => choice('L', 'R', 'T', 'B'),
     architecture_group_marker: (_) => token('{group}'),
     architecture_icon: (_) => token(/\([\w:-]+\)/),
-    architecture_title: ($) => seq('[', choice($.quoted_string, $.label_text), ']'),
+    architecture_title: ($) => seq('[', choice($.quoted_string, alias($._architecture_title_text, $.label_text)), ']'),
+
+    _architecture_title_text: ($) => repeat1(choice($.html_tag, alias($._architecture_title_fragment, $.label_text_fragment))),
+    _architecture_title_fragment: (_) => token(prec(PREC.remainder, /[^<\[\]\r\n]+|</)),
 
     class_note_statement: ($) =>
       seq(
@@ -1131,6 +1208,42 @@ module.exports = grammar({
       )),
 
     wardley_arrow: (_) => choice('->', '-->'),
+
+    ishikawa_statement: ($) => terminated($, field('label', $.ishikawa_label)),
+    ishikawa_label: (_) => token(/[^\s;][^\r\n;]*/),
+
+    sankey_link_statement: ($) => terminated($,
+      field('source', $.sankey_field), ',', field('target', $.sankey_field), ',',
+      field('value', choice($.sankey_number, $.sankey_quoted_field))),
+
+    _sankey_unknown_statement: ($) => terminated($, alias($.sankey_unquoted_field, $.unknown_token)),
+
+    sankey_field: ($) => choice($.sankey_quoted_field, $.sankey_unquoted_field),
+    sankey_quoted_field: (_) => token(seq('"', repeat(choice(/[^"\r\n]+/, '""', /\r?\n/)), '"')),
+    sankey_unquoted_field: (_) => token(/[^\s,";][^,\r\n;]*/),
+    sankey_number: (_) => token(/[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?/),
+
+    xychart_orientation: (_) => choice('horizontal', 'vertical'),
+
+    xychart_axis_statement: ($) => terminated($,
+      field('axis', $.xychart_axis_name),
+      choice(
+        seq(field('label', $.xychart_text), optional(choice($.xychart_range, $.xychart_categories))),
+        $.xychart_range,
+        $.xychart_categories,
+      )),
+    xychart_axis_name: (_) => choice('x-axis', 'y-axis'),
+    xychart_range: ($) => seq(field('min', $.xychart_number), '-->', field('max', $.xychart_number)),
+    xychart_categories: ($) => seq('[', $.xychart_text, repeat(seq(',', $.xychart_text)), ']'),
+
+    xychart_plot_statement: ($) => terminated($,
+      field('kind', $.xychart_plot_kind), optional(field('label', $.xychart_text)),
+      '[', $.xychart_point, repeat(seq(',', $.xychart_point)), ']'),
+    xychart_plot_kind: (_) => choice('line', 'bar'),
+    xychart_point: ($) => seq(field('value', $.xychart_number), optional(field('label', $.quoted_string))),
+    xychart_number: (_) => token(/[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)/),
+    xychart_text: ($) => choice($.quoted_string, $.xychart_label),
+    xychart_label: (_) => token(prec(PREC.remainder, /[A-Za-z0-9_&+#.*=-]+/)),
 
     unknown_statement: ($) =>
       terminated($, optional($.indentation), repeat1(choice($.identifier, $.number, $.quoted_string, $.unknown_token))),

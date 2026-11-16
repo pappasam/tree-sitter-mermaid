@@ -157,6 +157,23 @@
 (architecture_icon) @attribute
 (architecture_group_marker) @attribute
 (architecture_title) @string
+(architecture_alignment_statement "align" @keyword member: (identifier) @variable)
+(architecture_alignment_direction) @constant
+(architecture_port) @constant
+
+(ishikawa_label) @string
+
+(sankey_field) @string
+(sankey_number) @number
+(sankey_link_statement value: (sankey_quoted_field) @number)
+(sankey_link_statement "," @punctuation.delimiter)
+
+(xychart_orientation) @constant
+(xychart_axis_name) @keyword
+(xychart_plot_kind) @keyword
+(xychart_text) @string
+(xychart_number) @number
+(xychart_range "-->" @operator)
 
 (class_note_statement
   target: (identifier) @type)
@@ -318,6 +335,9 @@
 (sequence_participant_statement name: (sequence_actor) @variable)
 (sequence_as_keyword) @keyword
 (sequence_autonumber_keyword) @keyword
+(sequence_autonumber_off) @keyword
+(sequence_activation) @operator
+(sequence_connection) @operator
 (sequence_loop_keyword) @keyword
 (sequence_note_keyword) @keyword
 (sequence_of_keyword) @keyword

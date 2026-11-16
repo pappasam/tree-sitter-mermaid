@@ -42,6 +42,56 @@
     }
   },
   {
+    "type": "architecture_alignment_direction",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "architecture_alignment_statement",
+    "named": true,
+    "fields": {
+      "direction": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "architecture_alignment_direction",
+            "named": true
+          }
+        ]
+      },
+      "member": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "architecture_arrow",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "architecture_port",
+          "named": true
+        },
+        {
+          "type": "architecture_title",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "architecture_diagram",
     "named": true,
     "fields": {},
@@ -211,6 +261,11 @@
     }
   },
   {
+    "type": "architecture_port",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "architecture_service_statement",
     "named": true,
     "fields": {
@@ -274,6 +329,10 @@
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "architecture_alignment_statement",
+          "named": true
+        },
         {
           "type": "architecture_edge_statement",
           "named": true
@@ -366,7 +425,17 @@
   {
     "type": "brace_text",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "quoted_string",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "call_action",
@@ -1096,6 +1165,10 @@
           "named": true
         },
         {
+          "type": "ishikawa_diagram",
+          "named": true
+        },
+        {
           "type": "journey_diagram",
           "named": true
         },
@@ -1124,6 +1197,10 @@
           "named": true
         },
         {
+          "type": "sankey_diagram",
+          "named": true
+        },
+        {
           "type": "sequence_diagram",
           "named": true
         },
@@ -1141,6 +1218,10 @@
         },
         {
           "type": "wardley_diagram",
+          "named": true
+        },
+        {
+          "type": "xychart_diagram",
           "named": true
         }
       ]
@@ -2401,6 +2482,73 @@
     "fields": {}
   },
   {
+    "type": "ishikawa_diagram",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "common_statement",
+          "named": true
+        },
+        {
+          "type": "directive",
+          "named": true
+        },
+        {
+          "type": "indentation",
+          "named": true
+        },
+        {
+          "type": "ishikawa_diagram_header",
+          "named": true
+        },
+        {
+          "type": "ishikawa_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ishikawa_diagram_header",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "diagram_type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "ishikawa_statement",
+    "named": true,
+    "fields": {
+      "label": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "ishikawa_label",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "journey_diagram",
     "named": true,
     "fields": {},
@@ -3618,6 +3766,125 @@
     }
   },
   {
+    "type": "sankey_diagram",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "common_statement",
+          "named": true
+        },
+        {
+          "type": "directive",
+          "named": true
+        },
+        {
+          "type": "indentation",
+          "named": true
+        },
+        {
+          "type": "sankey_diagram_header",
+          "named": true
+        },
+        {
+          "type": "sankey_link_statement",
+          "named": true
+        },
+        {
+          "type": "unknown_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sankey_diagram_header",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "diagram_type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "sankey_field",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "sankey_quoted_field",
+          "named": true
+        },
+        {
+          "type": "sankey_unquoted_field",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sankey_link_statement",
+    "named": true,
+    "fields": {
+      "source": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "sankey_field",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "sankey_field",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "sankey_number",
+            "named": true
+          },
+          {
+            "type": "sankey_quoted_field",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "sequence_activation",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "sequence_actor",
     "named": true,
     "fields": {},
@@ -3655,13 +3922,38 @@
   {
     "type": "sequence_autonumber_statement",
     "named": true,
-    "fields": {},
+    "fields": {
+      "start": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      },
+      "step": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "sequence_autonumber_keyword",
+          "named": true
+        },
+        {
+          "type": "sequence_autonumber_off",
           "named": true
         }
       ]
@@ -3768,6 +4060,16 @@
     "type": "sequence_message_statement",
     "named": true,
     "fields": {
+      "activation": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "sequence_activation",
+            "named": true
+          }
+        ]
+      },
       "arrow": {
         "multiple": false,
         "required": true,
@@ -3808,6 +4110,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "sequence_connection",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3928,6 +4240,10 @@
         },
         {
           "type": "sequence_participant_keyword",
+          "named": true
+        },
+        {
+          "type": "shape_data",
           "named": true
         }
       ]
@@ -4860,11 +5176,257 @@
     }
   },
   {
+    "type": "xychart_axis_name",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "xychart_axis_statement",
+    "named": true,
+    "fields": {
+      "axis": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "xychart_axis_name",
+            "named": true
+          }
+        ]
+      },
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "xychart_text",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "xychart_categories",
+          "named": true
+        },
+        {
+          "type": "xychart_range",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "xychart_categories",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "xychart_text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "xychart_diagram",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "common_statement",
+          "named": true
+        },
+        {
+          "type": "directive",
+          "named": true
+        },
+        {
+          "type": "indentation",
+          "named": true
+        },
+        {
+          "type": "xychart_axis_statement",
+          "named": true
+        },
+        {
+          "type": "xychart_diagram_header",
+          "named": true
+        },
+        {
+          "type": "xychart_plot_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "xychart_diagram_header",
+    "named": true,
+    "fields": {
+      "orientation": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "xychart_orientation",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "diagram_type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "xychart_orientation",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "xychart_plot_kind",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "xychart_plot_statement",
+    "named": true,
+    "fields": {
+      "kind": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "xychart_plot_kind",
+            "named": true
+          }
+        ]
+      },
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "xychart_text",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "xychart_point",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "xychart_point",
+    "named": true,
+    "fields": {
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "quoted_string",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "xychart_number",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "xychart_range",
+    "named": true,
+    "fields": {
+      "max": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "xychart_number",
+            "named": true
+          }
+        ]
+      },
+      "min": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "xychart_number",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "xychart_text",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "quoted_string",
+          "named": true
+        },
+        {
+          "type": "xychart_label",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "\"",
     "named": false
   },
   {
     "type": "#",
+    "named": false
+  },
+  {
+    "type": "'",
     "named": false
   },
   {
@@ -4920,6 +5482,10 @@
     "named": false
   },
   {
+    "type": "--//",
+    "named": false
+  },
+  {
     "type": "-->",
     "named": false
   },
@@ -4928,7 +5494,23 @@
     "named": false
   },
   {
+    "type": "--\\\\",
+    "named": false
+  },
+  {
     "type": "--x",
+    "named": false
+  },
+  {
+    "type": "--|/",
+    "named": false
+  },
+  {
+    "type": "--|\\",
+    "named": false
+  },
+  {
+    "type": "-//",
     "named": false
   },
   {
@@ -4940,11 +5522,39 @@
     "named": false
   },
   {
+    "type": "-\\\\",
+    "named": false
+  },
+  {
     "type": "-x",
     "named": false
   },
   {
+    "type": "-|/",
+    "named": false
+  },
+  {
+    "type": "-|\\",
+    "named": false
+  },
+  {
+    "type": "//-",
+    "named": false
+  },
+  {
+    "type": "//--",
+    "named": false
+  },
+  {
     "type": "/]",
+    "named": false
+  },
+  {
+    "type": "/|-",
+    "named": false
+  },
+  {
+    "type": "/|--",
     "named": false
   },
   {
@@ -4984,6 +5594,10 @@
     "named": false
   },
   {
+    "type": "B",
+    "named": false
+  },
+  {
     "type": "BR",
     "named": false
   },
@@ -4996,6 +5610,10 @@
     "named": false
   },
   {
+    "type": "L",
+    "named": false
+  },
+  {
     "type": "LR",
     "named": false
   },
@@ -5004,7 +5622,15 @@
     "named": false
   },
   {
+    "type": "R",
+    "named": false
+  },
+  {
     "type": "RL",
+    "named": false
+  },
+  {
+    "type": "T",
     "named": false
   },
   {
@@ -5040,7 +5666,23 @@
     "named": false
   },
   {
+    "type": "\\\\-",
+    "named": false
+  },
+  {
+    "type": "\\\\--",
+    "named": false
+  },
+  {
     "type": "\\]",
+    "named": false
+  },
+  {
+    "type": "\\|-",
+    "named": false
+  },
+  {
+    "type": "\\|--",
     "named": false
   },
   {
@@ -5096,6 +5738,10 @@
     "named": false
   },
   {
+    "type": "align",
+    "named": false
+  },
+  {
     "type": "anchor",
     "named": false
   },
@@ -5106,10 +5752,6 @@
   {
     "type": "annotations",
     "named": false
-  },
-  {
-    "type": "architecture_arrow",
-    "named": true
   },
   {
     "type": "architecture_group_marker",
@@ -5129,6 +5771,10 @@
   },
   {
     "type": "axis",
+    "named": false
+  },
+  {
+    "type": "bar",
     "named": false
   },
   {
@@ -5177,6 +5823,10 @@
   },
   {
     "type": "click",
+    "named": false
+  },
+  {
+    "type": "column",
     "named": false
   },
   {
@@ -5336,6 +5986,10 @@
     "named": false
   },
   {
+    "type": "horizontal",
+    "named": false
+  },
+  {
     "type": "href",
     "named": false
   },
@@ -5372,6 +6026,10 @@
     "named": false
   },
   {
+    "type": "ishikawa_label",
+    "named": true
+  },
+  {
     "type": "junction",
     "named": false
   },
@@ -5385,6 +6043,10 @@
   },
   {
     "type": "left",
+    "named": false
+  },
+  {
+    "type": "line",
     "named": false
   },
   {
@@ -5516,6 +6178,22 @@
     "named": false
   },
   {
+    "type": "row",
+    "named": false
+  },
+  {
+    "type": "sankey_number",
+    "named": true
+  },
+  {
+    "type": "sankey_quoted_field",
+    "named": true
+  },
+  {
+    "type": "sankey_unquoted_field",
+    "named": true
+  },
+  {
     "type": "satisfies",
     "named": false
   },
@@ -5529,6 +6207,14 @@
   },
   {
     "type": "sequence_autonumber_keyword",
+    "named": true
+  },
+  {
+    "type": "sequence_autonumber_off",
+    "named": true
+  },
+  {
+    "type": "sequence_connection",
     "named": true
   },
   {
@@ -5668,8 +6354,20 @@
     "named": false
   },
   {
+    "type": "vertical",
+    "named": false
+  },
+  {
     "type": "x-axis",
     "named": false
+  },
+  {
+    "type": "xychart_label",
+    "named": true
+  },
+  {
+    "type": "xychart_number",
+    "named": true
   },
   {
     "type": "y-axis",
