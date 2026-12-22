@@ -757,3 +757,182 @@ Alice->>Bob: Still parsed
         (unknown_token))
       (unknown_statement
         (unknown_token)))))
+
+==================
+sequence blocks and activation
+==================
+
+sequenceDiagram
+box grey Broker;
+participant API
+end
+alt accepted
+activate API
+note over API: Validate
+deactivate API
+else rejected
+API--XUser: Close
+end
+opt
+Alto->>parser: Keyword prefixes
+end
+par first
+User->>API: One
+and second
+User->>API: Two
+end
+par_over overlapped
+User->>API: Three
+end
+critical connect
+User->>API: Four
+option timeout
+break give up
+User->>API: Five
+end
+end
+rect rgb(240, 248, 255)
+User->>API: Six
+end
+
+---
+
+(source_file
+  (diagram
+    (sequence_diagram
+      (sequence_diagram_header
+        (diagram_type))
+      (sequence_block_statement
+        (sequence_block_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_participant_statement
+        (sequence_participant_keyword)
+        (sequence_actor
+          (identifier)))
+      (end_statement)
+      (sequence_block_statement
+        (sequence_block_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_activation_statement
+        (sequence_activation_keyword)
+        (sequence_actor
+          (identifier)))
+      (sequence_note_statement
+        (sequence_note_keyword)
+        (sequence_note_over_position)
+        (sequence_actor_list
+          (sequence_actor
+            (identifier)))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_activation_statement
+        (sequence_activation_keyword)
+        (sequence_actor
+          (identifier)))
+      (sequence_block_statement
+        (sequence_block_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (end_statement)
+      (sequence_block_statement
+        (sequence_block_keyword))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (end_statement)
+      (sequence_block_statement
+        (sequence_block_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_block_statement
+        (sequence_block_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (end_statement)
+      (sequence_block_statement
+        (sequence_block_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (end_statement)
+      (sequence_block_statement
+        (sequence_block_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_block_statement
+        (sequence_block_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_block_statement
+        (sequence_block_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (end_statement)
+      (end_statement)
+      (sequence_block_statement
+        (sequence_block_keyword)
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (sequence_message_statement
+        (sequence_actor
+          (identifier))
+        (sequence_arrow)
+        (sequence_actor
+          (identifier))
+        (sequence_message_text
+          (sequence_message_text_fragment)))
+      (end_statement))))

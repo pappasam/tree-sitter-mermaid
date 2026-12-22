@@ -156,6 +156,8 @@ const diagramDefinitions = [
         $.sequence_participant_statement,
         $.sequence_autonumber_statement,
         $.sequence_loop_statement,
+        $.sequence_block_statement,
+        $.sequence_activation_statement,
         $.sequence_note_statement,
         $.sequence_message_statement,
         $.end_statement,
@@ -437,6 +439,12 @@ module.exports = grammar({
     sequence_loop_statement: ($) =>
       terminated($, $.sequence_loop_keyword, field('label', optional($.sequence_message_text))),
 
+    sequence_block_statement: ($) =>
+      terminated($, $.sequence_block_keyword, field('label', optional($.sequence_message_text))),
+
+    sequence_activation_statement: ($) =>
+      terminated($, $.sequence_activation_keyword, field('target', $.sequence_actor)),
+
     sequence_note_statement: ($) =>
       seq(
         $.sequence_note_keyword,
@@ -458,7 +466,12 @@ module.exports = grammar({
 
     sequence_loop_keyword: (_) => token(prec(5, 'loop')),
 
-    sequence_note_keyword: (_) => token(prec(5, 'Note')),
+    sequence_block_keyword: (_) =>
+      choice('alt', 'and', 'box', 'break', 'critical', 'else', 'opt', 'option', 'par', 'par_over', 'rect'),
+
+    sequence_activation_keyword: (_) => choice('activate', 'deactivate'),
+
+    sequence_note_keyword: (_) => choice('Note', 'note'),
 
     sequence_of_keyword: (_) => token(prec(5, 'of')),
 
@@ -478,6 +491,8 @@ module.exports = grammar({
         '-->>',
         '-x',
         '--x',
+        '-X',
+        '--X',
         '-)',
         '--)',
         '->',

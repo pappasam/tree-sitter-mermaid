@@ -3620,6 +3620,14 @@
                       },
                       {
                         "type": "SYMBOL",
+                        "name": "sequence_block_statement"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "sequence_activation_statement"
+                      },
+                      {
+                        "type": "SYMBOL",
                         "name": "sequence_note_statement"
                       },
                       {
@@ -3649,6 +3657,14 @@
                 {
                   "type": "SYMBOL",
                   "name": "sequence_loop_statement"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "sequence_block_statement"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "sequence_activation_statement"
                 },
                 {
                   "type": "SYMBOL",
@@ -5095,6 +5111,56 @@
         }
       ]
     },
+    "sequence_block_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "sequence_block_keyword"
+        },
+        {
+          "type": "FIELD",
+          "name": "label",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "sequence_message_text"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_terminator"
+        }
+      ]
+    },
+    "sequence_activation_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "sequence_activation_keyword"
+        },
+        {
+          "type": "FIELD",
+          "name": "target",
+          "content": {
+            "type": "SYMBOL",
+            "name": "sequence_actor"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_terminator"
+        }
+      ]
+    },
     "sequence_note_statement": {
       "type": "SEQ",
       "members": [
@@ -5219,16 +5285,80 @@
         }
       }
     },
+    "sequence_block_keyword": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "alt"
+        },
+        {
+          "type": "STRING",
+          "value": "and"
+        },
+        {
+          "type": "STRING",
+          "value": "box"
+        },
+        {
+          "type": "STRING",
+          "value": "break"
+        },
+        {
+          "type": "STRING",
+          "value": "critical"
+        },
+        {
+          "type": "STRING",
+          "value": "else"
+        },
+        {
+          "type": "STRING",
+          "value": "opt"
+        },
+        {
+          "type": "STRING",
+          "value": "option"
+        },
+        {
+          "type": "STRING",
+          "value": "par"
+        },
+        {
+          "type": "STRING",
+          "value": "par_over"
+        },
+        {
+          "type": "STRING",
+          "value": "rect"
+        }
+      ]
+    },
+    "sequence_activation_keyword": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "activate"
+        },
+        {
+          "type": "STRING",
+          "value": "deactivate"
+        }
+      ]
+    },
     "sequence_note_keyword": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 5,
-        "content": {
+      "type": "CHOICE",
+      "members": [
+        {
           "type": "STRING",
           "value": "Note"
+        },
+        {
+          "type": "STRING",
+          "value": "note"
         }
-      }
+      ]
     },
     "sequence_of_keyword": {
       "type": "TOKEN",
@@ -5313,6 +5443,14 @@
         {
           "type": "STRING",
           "value": "--x"
+        },
+        {
+          "type": "STRING",
+          "value": "-X"
+        },
+        {
+          "type": "STRING",
+          "value": "--X"
         },
         {
           "type": "STRING",

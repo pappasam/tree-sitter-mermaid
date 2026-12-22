@@ -339,6 +339,9 @@
 (sequence_activation) @operator
 (sequence_connection) @operator
 (sequence_loop_keyword) @keyword
+(sequence_block_keyword) @keyword
+(sequence_activation_keyword) @keyword
+(sequence_activation_statement target: (sequence_actor) @variable)
 (sequence_note_keyword) @keyword
 (sequence_of_keyword) @keyword
 (sequence_message_text_fragment) @string

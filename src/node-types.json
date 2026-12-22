@@ -3885,6 +3885,37 @@
     "fields": {}
   },
   {
+    "type": "sequence_activation_keyword",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "sequence_activation_statement",
+    "named": true,
+    "fields": {
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "sequence_actor",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "sequence_activation_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "sequence_actor",
     "named": true,
     "fields": {},
@@ -3960,6 +3991,37 @@
     }
   },
   {
+    "type": "sequence_block_keyword",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "sequence_block_statement",
+    "named": true,
+    "fields": {
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "sequence_message_text",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "sequence_block_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "sequence_diagram",
     "named": true,
     "fields": {},
@@ -3988,7 +4050,15 @@
           "named": true
         },
         {
+          "type": "sequence_activation_statement",
+          "named": true
+        },
+        {
           "type": "sequence_autonumber_statement",
+          "named": true
+        },
+        {
+          "type": "sequence_block_statement",
           "named": true
         },
         {
@@ -4143,6 +4213,11 @@
   },
   {
     "type": "sequence_message_text_fragment",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "sequence_note_keyword",
     "named": true,
     "fields": {}
   },
@@ -5494,6 +5569,10 @@
     "named": false
   },
   {
+    "type": "--X",
+    "named": false
+  },
+  {
     "type": "--\\\\",
     "named": false
   },
@@ -5519,6 +5598,10 @@
   },
   {
     "type": "->>",
+    "named": false
+  },
+  {
+    "type": "-X",
     "named": false
   },
   {
@@ -5615,6 +5698,10 @@
   },
   {
     "type": "LR",
+    "named": false
+  },
+  {
+    "type": "Note",
     "named": false
   },
   {
@@ -5730,6 +5817,10 @@
     "named": false
   },
   {
+    "type": "activate",
+    "named": false
+  },
+  {
     "type": "active",
     "named": false
   },
@@ -5742,7 +5833,15 @@
     "named": false
   },
   {
+    "type": "alt",
+    "named": false
+  },
+  {
     "type": "anchor",
+    "named": false
+  },
+  {
+    "type": "and",
     "named": false
   },
   {
@@ -5778,7 +5877,15 @@
     "named": false
   },
   {
+    "type": "box",
+    "named": false
+  },
+  {
     "type": "branch",
+    "named": false
+  },
+  {
+    "type": "break",
     "named": false
   },
   {
@@ -5866,6 +5973,10 @@
     "named": false
   },
   {
+    "type": "critical",
+    "named": false
+  },
+  {
     "type": "curve",
     "named": false
   },
@@ -5879,6 +5990,10 @@
   },
   {
     "type": "deaccelerator",
+    "named": false
+  },
+  {
+    "type": "deactivate",
     "named": false
   },
   {
@@ -5915,6 +6030,10 @@
   },
   {
     "type": "element",
+    "named": false
+  },
+  {
+    "type": "else",
     "named": false
   },
   {
@@ -6102,11 +6221,27 @@
     "named": true
   },
   {
+    "type": "opt",
+    "named": false
+  },
+  {
+    "type": "option",
+    "named": false
+  },
+  {
     "type": "order",
     "named": false
   },
   {
     "type": "owns",
+    "named": false
+  },
+  {
+    "type": "par",
+    "named": false
+  },
+  {
+    "type": "par_over",
     "named": false
   },
   {
@@ -6148,6 +6283,10 @@
   {
     "type": "quoted_string",
     "named": true
+  },
+  {
+    "type": "rect",
+    "named": false
   },
   {
     "type": "refines",
@@ -6219,10 +6358,6 @@
   },
   {
     "type": "sequence_loop_keyword",
-    "named": true
-  },
-  {
-    "type": "sequence_note_keyword",
     "named": true
   },
   {
